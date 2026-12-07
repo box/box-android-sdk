@@ -11,6 +11,8 @@ We no longer support Android SDK as of May 31, 2023. Customers will be able to u
 
 If you would like to continue getting the latest and greatest Android features, we recommend using Java SDK to build apps on Android. Refer to the [documentation](https://github.com/box/box-java-sdk/blob/main/doc/android.md) and [blog post](https://medium.com/box-developer-blog/using-box-java-sdk-in-android-app-with-oauth-2-0-part-1-dbf6d04f9b51) for more details.
 
+This SDK won't be updated for post-quantum key exchange. Box servers support the hybrid `X25519MLKEM768` key exchange group, but Android's built-in TLS provider doesn't offer it, so connections from this SDK fall back to classical key exchange and keep working. If your app needs `X25519MLKEM768`, install a [Conscrypt](https://github.com/google/conscrypt) release that prefers `X25519MLKEM768` as your app's top security provider, or set the TLS named groups yourself.
+
 Box Android Content SDK
 ===================
 
